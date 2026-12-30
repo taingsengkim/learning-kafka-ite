@@ -1,1 +1,18 @@
-rootProject.name = 'notification-service'
+pluginManagement {
+    includeBuild('../../build-logic')
+
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = "notification-service"
+
+//includeBuild '../../istad-common-kafka'
