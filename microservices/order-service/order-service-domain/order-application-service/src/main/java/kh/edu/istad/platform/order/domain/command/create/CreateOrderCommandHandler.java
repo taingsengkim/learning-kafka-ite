@@ -3,7 +3,6 @@ package kh.edu.istad.platform.order.domain.command.create;
 import kh.edu.istad.platform.order.domain.entity.Order;
 import kh.edu.istad.platform.order.domain.event.OrderCreatedEvent;
 import kh.edu.istad.platform.order.domain.mapper.OrderDomainMapper;
-import kh.edu.istad.platform.order.domain.port.out.repository.BusinessRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
