@@ -23,7 +23,7 @@ public class ProductController {
 
     private static final String CATALOG = """
         SELECT product_id AS id, business_id AS businessId, product_name AS name,
-               product_price AS price, 'USD' AS currency
+               product_price AS price, 'USD' AS currency, product_image_url AS imageUrl
         FROM businesses WHERE business_active = true
         """;
 
@@ -61,6 +61,20 @@ public class ProductController {
         return get(id);
     }
 
+    /** Saves the link to a product photo. The payment service stores the photo file itself. */
+    @PutMapping("/{id}/image-url")
+    Product setImageUrl(@PathVariable UUID id, @RequestBody ImageUrl image) {
+        String url = image.imageUrl();
+        if (url != null && (url.length() > 500 || !url.matches("(https?://|/(?!/))\\S+"))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Image URL must be a web address or a path starting with /, up to 500 characters.");
+        }
+        db.sql("UPDATE businesses SET product_image_url = :url WHERE product_id = :id")
+                .param("url", url, java.sql.Types.VARCHAR).param("id", id).update();
+        return get(id);
+    }
+
+    record ImageUrl(String imageUrl) {}
     record NewProduct(String name, BigDecimal price, UUID businessId) {}
-    record Product(UUID id, UUID businessId, String name, BigDecimal price, String currency) {}
+    record Product(UUID id, UUID businessId, String name, BigDecimal price, String currency, String imageUrl) {}
 }
