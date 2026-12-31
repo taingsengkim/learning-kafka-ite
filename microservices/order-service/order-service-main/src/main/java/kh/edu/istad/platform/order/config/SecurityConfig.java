@@ -18,6 +18,8 @@ public class SecurityConfig {
                 .authorizeExchange(exchange -> exchange
                         .pathMatchers("/actuator/health/**").permitAll()
                         .pathMatchers("/api/test/**").permitAll()
+                        .pathMatchers("/internal/orders/**").permitAll()
+                        .pathMatchers("/api/orders/**").hasAuthority("SCOPE_payments")
                         .anyExchange().authenticated()
                 )
                 .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)

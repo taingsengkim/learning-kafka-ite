@@ -2,6 +2,8 @@ server:
   port: 9091
 
 spring:
+  config:
+    import: "optional:file:./.env[.properties]"
   application:
     name: customer-service
 
@@ -20,3 +22,10 @@ spring:
     database: db_customer
     authentication-database: admin
     password: mongod
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
+          jwk-set-uri: http://localhost:9000/oauth2/jwks
+          audiences: checkout-web

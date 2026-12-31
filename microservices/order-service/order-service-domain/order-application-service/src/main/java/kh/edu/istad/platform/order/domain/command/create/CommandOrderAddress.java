@@ -1,4 +1,4 @@
-package kh.edu.istad.platform.order.domain.command;
+package kh.edu.istad.platform.order.domain.command.create;
 
 public record CommandOrderAddress(
         String street,

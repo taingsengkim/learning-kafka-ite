@@ -1,4 +1,4 @@
-package kh.edu.istad.platform.order.domain.command;
+package kh.edu.istad.platform.order.domain.command.create;
 
 import java.math.BigDecimal;
 import java.util.List;

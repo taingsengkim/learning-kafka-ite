@@ -28,6 +28,7 @@ public class InitRegisteredClient implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        initializeCheckoutClient();
         if (clients.findByClientId("oidc-client") != null) {
             initializeRegistrationClient();
             return;
@@ -82,6 +83,24 @@ public class InitRegisteredClient implements ApplicationRunner {
         initializeRegistrationClient();
     }
 
+
+    private void initializeCheckoutClient() {
+        if (clients.findByClientId("checkout-web") != null) {
+            return;
+        }
+        clients.save(RegisteredClient.withId(UUID.randomUUID().toString())
+                .clientId("checkout-web")
+                .clientName("ISTAD checkout")
+                .clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
+                .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
+                .redirectUri("http://localhost:8001/checkout/")
+                .redirectUri("http://127.0.0.1:8001/checkout/")
+                .scope(OidcScopes.OPENID)
+                .scope(OidcScopes.PROFILE)
+                .scope("payments")
+                .clientSettings(ClientSettings.builder().requireProofKey(true).build())
+                .build());
+    }
 
     private void initializeRegistrationClient() {
         if (clients.findByClientId("client-registrar") != null) {
